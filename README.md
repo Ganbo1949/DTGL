@@ -2,8 +2,8 @@
 
 # Dexterous Tool Grasping Learning through Functional Contact Alignment Guided by Cross-View Knowledge
 
-[![Project Page](https://img.shields.io/badge/Project_Page-Live-0072B2?style=for-the-badge&logo=githubpages&logoColor=white)](https://gbm2025.github.io/Ganbo_DTGL/)
-[![Pretrained Model](https://img.shields.io/badge/Pretrained_Model-Download_v1.0-2E7D32?style=for-the-badge&logo=pytorch&logoColor=white)](https://github.com/gbm2025/Ganbo_DTGL/releases/download/v1.0/dtgl_best_1.367_0.342_1.413.pth.zip)
+[![Project Page](https://img.shields.io/badge/Project_Page-Live-0072B2?style=for-the-badge&logo=githubpages&logoColor=white)](https://ganbo1949.github.io/DTGL/)
+[![Pretrained Model](https://img.shields.io/badge/Pretrained_Model-Download_v1.0-2E7D32?style=for-the-badge&logo=pytorch&logoColor=white)](https://github.com/Ganbo1949/DTGL/releases/download/v1.0/dtgl_best_1.367_0.342_1.413.pth.zip)
 ![Paper](https://img.shields.io/badge/Paper-Coming_Soon-6E6E6E?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-363636?style=for-the-badge)](LICENSE)
 
@@ -11,8 +11,8 @@
 
 Official code repository for **Dexterous Tool Grasping Learning through Functional Contact Alignment Guided by Cross-View Knowledge (DTGL)**.
 
-- **Project Page & Manipulation Visualizations:** https://gbm2025.github.io/Ganbo_DTGL/
-- **Pretrained Checkpoint (`mKLD=1.367, mSIM=0.342, mNSS=1.413`):** [Download `dtgl_best_1.367_0.342_1.413.pth.zip`](https://github.com/gbm2025/Ganbo_DTGL/releases/download/v1.0/dtgl_best_1.367_0.342_1.413.pth.zip)
+- **Project Page & Manipulation Visualizations:** https://ganbo1949.github.io/DTGL/
+- **Pretrained Checkpoint (`mKLD=1.367, mSIM=0.342, mNSS=1.413`):** [Download `dtgl_best_1.367_0.342_1.413.pth.zip`](https://github.com/Ganbo1949/DTGL/releases/download/v1.0/dtgl_best_1.367_0.342_1.413.pth.zip)
 
 ---
 
@@ -26,7 +26,7 @@ Official code repository for **Dexterous Tool Grasping Learning through Function
 
 - **CVDPA (`models/cvdpa.py`):** Decouples object structural features from functional contact features under object-response gating and aligns egocentric dual prototypes with exocentric teacher references.
 - **FCRL (`models/fcrl.py`):** Regularizes the spatial distribution of predicted functional contact heatmaps (position, effective area, and core saliency) to suppress centroid drift and non-contact spillover.
-- **WPM:** Fuses visibility-filtered multi-view 2D contact heatmaps onto the 3D tool surface to solve for executable wrist–finger manipulation configurations (see animated six-task rollouts on the [Project Page](https://gbm2025.github.io/Ganbo_DTGL/)).
+- **WPM:** Fuses visibility-filtered multi-view 2D contact heatmaps onto the 3D tool surface to solve for executable wrist–finger manipulation configurations (see animated six-task rollouts on the [Project Page](https://ganbo1949.github.io/DTGL/)).
 
 ---
 
@@ -43,7 +43,7 @@ Official code repository for **Dexterous Tool Grasping Learning through Function
 ## Repository Structure
 
 ```text
-Ganbo_DTGL/
+DTGL/
 ├── checkpoints/              # Pretrained weights download guide (Release v1.0)
 ├── data/                     # FAH dataloaders & functional gesture labels
 ├── docs/                     # Project page website (served via GitHub Pages)
@@ -90,7 +90,7 @@ Download the released checkpoint into `checkpoints/` (lossless FP32 trained DTGL
 ```bash
 mkdir -p checkpoints
 wget -O checkpoints/dtgl_best_1.367_0.342_1.413.pth.zip \
-  https://github.com/gbm2025/Ganbo_DTGL/releases/download/v1.0/dtgl_best_1.367_0.342_1.413.pth.zip
+  https://github.com/Ganbo1949/DTGL/releases/download/v1.0/dtgl_best_1.367_0.342_1.413.pth.zip
 ```
 
 ### 4. Training
