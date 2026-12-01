@@ -94,7 +94,7 @@ def parse_args():
         description='Grasp-gesture evaluation for the Seen FAH split. Only prints accuracy and count tables.'
     )
     parser.add_argument('--data_root', type=str, default='./dataset/FAH_git')
-    parser.add_argument('--model_file', type=str, default='./checkpoints/dtgl_best_1.367_0.342_1.413.pth.zip')
+    parser.add_argument('--model_file', type=str, default='./checkpoints/best_aff_model_5_1.367_0.342_1.413.pth')
     parser.add_argument('--gesture_label_json', type=str, default='./data/gesture_labels.json',
                         help='Seen task-tool -> 14D one-hot coarse gesture labels.')
     parser.add_argument('--divide', type=str, default='Seen', choices=['Seen'])

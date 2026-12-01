@@ -21,8 +21,8 @@ def parse_args():
     parser.add_argument("--data_root", type=str, default="./dataset/FAH_git",
                         help="Path to the FAH dataset root directory.")
     parser.add_argument("--checkpoint", type=str,
-                        default="./checkpoints/dtgl_best_1.367_0.342_1.413.pth.zip",
-                        help="Path to pretrained DTGL checkpoint (.pth or .pth.zip).")
+                        default="./checkpoints/best_aff_model_5_1.367_0.342_1.413.pth",
+                        help="Path to pretrained DTGL checkpoint (.pth).")
     parser.add_argument("--divide", type=str, default="Seen", choices=["Seen", "Unseen"])
     parser.add_argument("--crop_size", type=int, default=448)
     parser.add_argument("--test_batch_size", type=int, default=1)

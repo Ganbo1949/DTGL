@@ -47,13 +47,9 @@ def parse_args():
     return parser.parse_args()
 
 
-def save_trained_weights(model, path):
-    """Save trainable DTGL parameters (excluding the frozen DINO ViT-S/16 backbone)."""
-    trained_sd = {
-        k: v.cpu() for k, v in model.state_dict().items()
-        if not k.startswith("vit_model.")
-    }
-    torch.save(trained_sd, path)
+def save_checkpoint(model, path):
+    """Save full DTGL model state_dict."""
+    torch.save(model.state_dict(), path)
 
 
 def main():
@@ -224,8 +220,8 @@ def main():
 
         if mkld < best_kld:
             best_kld = mkld
-            ckpt_name = f"dtgl_best_{mkld:.3f}_{msim:.3f}_{mnss:.3f}.pth"
-            save_trained_weights(net, os.path.join(args.save_path, ckpt_name))
+            ckpt_name = f"best_aff_model_{epoch + 1}_{mkld:.3f}_{msim:.3f}_{mnss:.3f}.pth"
+            save_checkpoint(net, os.path.join(args.save_path, ckpt_name))
 
     print(f"Training completed. Best checkpoints saved to: {args.save_path}")
 

@@ -3,7 +3,7 @@
 # Dexterous Tool Grasping Learning through Functional Contact Alignment Guided by Cross-View Knowledge
 
 [![Project Page](https://img.shields.io/badge/Project_Page-Live-0072B2?style=for-the-badge&logo=githubpages&logoColor=white)](https://ganbo1949.github.io/DTGL/)
-[![Pretrained Model](https://img.shields.io/badge/Pretrained_Model-Download_v1.0-2E7D32?style=for-the-badge&logo=pytorch&logoColor=white)](https://github.com/Ganbo1949/DTGL/releases/download/v1.0/dtgl_best_1.367_0.342_1.413.pth.zip)
+[![Pretrained Model](https://img.shields.io/badge/Pretrained_Model-Google_Drive-2E7D32?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/17PfNqhfxSKlUvlPC7AqAUnEHJIv7X6Pg/view?usp=sharing)
 ![Paper](https://img.shields.io/badge/Paper-Coming_Soon-6E6E6E?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-363636?style=for-the-badge)](LICENSE)
 
@@ -12,7 +12,7 @@
 Official code repository for **Dexterous Tool Grasping Learning through Functional Contact Alignment Guided by Cross-View Knowledge (DTGL)**.
 
 - **Project Page & Manipulation Visualizations:** https://ganbo1949.github.io/DTGL/
-- **Pretrained Checkpoint (`mKLD=1.367, mSIM=0.342, mNSS=1.413`):** [Download `dtgl_best_1.367_0.342_1.413.pth.zip`](https://github.com/Ganbo1949/DTGL/releases/download/v1.0/dtgl_best_1.367_0.342_1.413.pth.zip)
+- **Pretrained Checkpoint (`mKLD=1.367, mSIM=0.342, mNSS=1.413`):** [Download `best_aff_model_5_1.367_0.342_1.413.pth` (Google Drive, 133.8 MB)](https://drive.google.com/file/d/17PfNqhfxSKlUvlPC7AqAUnEHJIv7X6Pg/view?usp=sharing)
 
 ---
 
@@ -44,7 +44,7 @@ Official code repository for **Dexterous Tool Grasping Learning through Function
 
 ```text
 DTGL/
-├── checkpoints/              # Pretrained weights download guide (Release v1.0)
+├── checkpoints/              # Pretrained weights download guide (Google Drive)
 ├── data/                     # FAH dataloaders & functional gesture labels
 ├── docs/                     # Project page website (served via GitHub Pages)
 ├── models/                   # DTGL architecture (dtgl.py, cvdpa.py, fcrl.py, dino/)
@@ -85,12 +85,12 @@ dataset/FAH_git/Seen/
 
 ### 3. Pretrained Model
 
-Download the released checkpoint into `checkpoints/` (lossless FP32 trained DTGL weights; the frozen DINO ViT-S/16 backbone loads automatically and reproduces exact outputs of the full checkpoint):
+Download the full pretrained DTGL checkpoint (`best_aff_model_5_1.367_0.342_1.413.pth`, 133.8 MB) from [Google Drive](https://drive.google.com/file/d/17PfNqhfxSKlUvlPC7AqAUnEHJIv7X6Pg/view?usp=sharing) and place it in `checkpoints/`:
 
 ```bash
 mkdir -p checkpoints
-wget -O checkpoints/dtgl_best_1.367_0.342_1.413.pth.zip \
-  https://github.com/Ganbo1949/DTGL/releases/download/v1.0/dtgl_best_1.367_0.342_1.413.pth.zip
+# Optional CLI download via gdown (pip install gdown)
+gdown 17PfNqhfxSKlUvlPC7AqAUnEHJIv7X6Pg -O checkpoints/best_aff_model_5_1.367_0.342_1.413.pth
 ```
 
 ### 4. Training
@@ -105,10 +105,10 @@ python train.py --data_root ./dataset/FAH_git --divide Seen --batch_size 32 --ep
 
 ```bash
 # Functional contact localization (mKLD, mSIM, mNSS)
-python eval.py --data_root ./dataset/FAH_git --checkpoint ./checkpoints/dtgl_best_1.367_0.342_1.413.pth.zip --gpu 0
+python eval.py --data_root ./dataset/FAH_git --checkpoint ./checkpoints/best_aff_model_5_1.367_0.342_1.413.pth --gpu 0
 
 # Functional gesture accuracy
-python test_grasp.py --data_root ./dataset/FAH_git --model_file ./checkpoints/dtgl_best_1.367_0.342_1.413.pth.zip --gpu 0
+python test_grasp.py --data_root ./dataset/FAH_git --model_file ./checkpoints/best_aff_model_5_1.367_0.342_1.413.pth --gpu 0
 ```
 
 ---
