@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dexterous Tool Grasping Learning through Functional Contact Alignment Guided by Cross-View Knowledge.">
+  <meta name="keywords" content="Dexterous manipulation, Functional contact, Cross-view learning, Dual-prototype alignment, Tool manipulation, Affordance">
+  <title>Dexterous Tool Grasping Learning through Functional Contact Alignment Guided by Cross-View Knowledge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       1. HERO HEADER (Title & Paper/Code Buttons; Authors omitted for now)
+       ====================================================================== -->
+  <header class="hero-header">
+    <div class="container is-max-desktop">
+      <h1 class="publication-title">
+        Dexterous Tool Grasping Learning through Functional Contact Alignment Guided by Cross-View Knowledge
+      </h1>
+
+      <!--
+      Authors & Affiliations (uncomment and fill in when ready for release):
+      <div class="publication-authors">
+        <span class="author-block">Author One<sup>1</sup>,</span>
+        <span class="author-block">Author Two<sup>1</sup></span>
+      </div>
+      <div class="publication-authors">
+        <span class="author-block"><sup>1</sup>Affiliation Name</span>
+      </div>
+      -->
+
+      <div class="publication-links">
+        <!-- Replace <button> with <a href="YOUR_PAPER_URL" target="_blank" rel="noopener noreferrer" class="pill-button"> when published -->
+        <span class="link-block">
+          <button
+            type="button"
+            class="pill-button is-coming-soon"
+            aria-disabled="true"
+            data-coming-soon="Paper PDF is coming soon and will be linked here upon publication."
+          >
+            <svg class="btn-icon" viewBox="0 0 384 512" aria-hidden="true">
+              <path d="M181.9 256.1c-5-16-4.9-46.9-2-46.9 8.4 0 7.6 36.9 2 46.9zm-1.7 47.2c-7.7 20.2-17.3 43.3-28.4 62.7 18.3-7 39-17.2 62.9-21.9-12.7-9.6-24.9-23.4-34.5-40.8zM86.1 428.1c0 .8 13.2-5.4 34.9-40.2-6.7 6.3-29.1 24.5-34.9 40.2zM248 160h136v328c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24V24C0 10.7 10.7 0 24 0h200v136c0 13.2 10.8 24 24 24zm-8 171.8c-20-12.2-33.3-29-42.7-53.8 4.5-18.5 11.6-46.6 6.2-64.2-4.7-29.4-42.4-26.5-47.8-6.8-5 18.3-.4 44.1 8.1 77-11.6 27.6-28.7 64.6-40.8 85.8-.1 0-.1.1-.2.1-27.1 13.9-73.6 44.5-54.5 68 5.6 6.9 16 10 21.5 10 17.9 0 35.7-18 61.1-61.8 25.8-8.5 54.1-19.1 79-23.2 21.7 11.8 47.1 19.5 64 19.5 29.2 0 31.2-32 19.7-43.4-13.9-13.6-54.3-9.7-73.6-7.2zM377 105L279 7c-4.5-4.5-10.6-7-17-7h-6v128h128v-6.1c0-6.3-2.5-12.4-7-16.9zm-74.1 255.3c4.1-2.7-2.5-11.9-42.8-9 37.1 15.8 42.8 9 42.8 9z"/>
+            </svg>
+            <span>Paper</span>
+            <span class="coming-tag">(Coming Soon)</span>
+          </button>
+        </span>
+
+        <span class="link-block">
+          <a
+            href="https://github.com/gbm2025/Ganbo_DTGL"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="pill-button"
+          >
+            <svg class="btn-icon" viewBox="0 0 496 512" aria-hidden="true">
+              <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/>
+            </svg>
+            <span>Code</span>
+          </a>
+        </span>
+      </div>
+
+      <p id="status-notice" class="status-notice" role="status" aria-live="polite"></p>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         2. ABSTRACT & FRAMEWORK OVERVIEW (Light-gray band, AffordDex layout)
+         ==================================================================== -->
+    <section class="abstract-section">
+      <div class="container is-max-desktop">
+        <div class="abstract-inner">
+          <h2 class="section-title">Abstract</h2>
+          <div class="abstract-content">
+            <p>
+              To learn the skill knowledge implicit in the functional contact parts of tools from cross-view visual demonstrations of human-object interactions, this paper proposes <strong>Dexterous Tool Grasping Learning through Functional Contact Alignment Guided by Cross-View Knowledge (DTGL)</strong>. First, we develop <strong>Functional Contact Knowledge Learning through Cross-View Dual-Prototype Alignment (CVDPA)</strong>. Supported by object responses, CVDPA separates object structure from functional contact features and fuses exocentric samples to align egocentric dual prototypes and provide a stable cross-view functional reference. On this basis, we design <strong>Functional Contact Region Localization through Contact-Knowledge-Guided Spatial Distribution Regularization (FCRL)</strong>. Relying on the obtained functional reference to construct a contact target distribution, FCRL jointly constrains response position, effective area, and core saliency, eliminating centroid shift and diffusion into non-contact regions to accurately localize egocentric functional contact regions. Subsequently, we propose <strong>Whole-Hand Pose Mapping through Visibility-Constrained Multi-View Response Fusion (WPM)</strong>, which aggregates multi-view 2D localization results onto the 3D tool surface, incorporates part geometry to establish an operation frame, and solves for executable coordinated wrist-finger configurations under joint kinematic and collision constraints. Experimental results show that on the FAH dataset, DTGL achieves mKLD, mSIM, and mNSS values of 1.367, 0.342, and 1.413, respectively; across 300 simulated manipulation trials spanning six task categories, it attains an overall success rate of 82.33%, supporting dexterous hands in acquiring fine manipulation skills from weakly supervised demonstrations.
+            </p>
+          </div>
+        </div>
+
+        <figure class="framework-figure">
+          <div
+            class="framework-frame js-lightbox-trigger"
+            data-src="framework.png"
+            data-caption="Figure 1: Overview of the proposed DTGL framework."
+            title="Click to inspect full-resolution figure"
+          >
+            <img src="framework.png" alt="Overview of the DTGL framework">
+          </div>
+          <figcaption class="framework-caption">
+            <strong>Figure 1: Overview of the proposed DTGL framework.</strong>
+            In <em>Stage I</em>, CVDPA filters out background and hand interference via response gating, aligns egocentric dual prototypes with exocentric teacher prototypes (<i>t</i><sup>obj</sup>, <i>t</i><sup>func</sup>), and outputs a stable functional teacher reference <i>t</i><sup>func</sup> while separating structure and contact representations. Under this guidance, FCRL fuses multi-source contact priors to form a reliability-weighted target distribution <i>Q</i> and applies the spatial regularization loss <i>L</i><sub>FCRL</sub> to constrain the predicted distribution <i>P</i> and calibrate the CAM, suppressing response shift and diffusion to produce multi-view 2D contact heatmaps focused on functional parts. In <em>Stage II</em>, WPM discards occluded views (&times;), aggregates visible-view (&#10003;) responses onto the 3D tool surface to establish the operation frame (<i>c</i>, <b>B</b>) and contact targets, matches the hand actuation/support template <i>M</i>, and performs closed-loop pose and path verification to obtain the executable whole-hand configuration (<b>T</b>, <i>q</i>).
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. VISUALIZATION OF SIX DEXTEROUS MANIPULATION TASKS (2-col grid)
+         ==================================================================== -->
+    <section class="visualization-section">
+      <div class="container is-wide">
+        <h2 class="viz-heading">Visualization of Dexterous Tool Manipulation</h2>
+        <p class="viz-lead">
+          Representative successful manipulation trials evaluated with a 24-DoF five-fingered Shadow Hand in MuJoCo across six task-tool categories (50 randomized initial poses per category, 300 trials in total; overall success rate <strong>82.33%</strong> and mean Surface IoU <strong>71.57%</strong>). Each animation (2&times; playback) synchronizes the 3D dexterous execution, world-coordinate finger contact normals, and key physical state curves. Click any panel to view at full resolution.
+        </p>
+
+        <div class="gif-grid">
+          <!-- Row 1, Left: 01 Hold-Hammer -->
+          <article class="gif-item">
+            <div
+              class="gif-media-wrap js-lightbox-trigger"
+              data-src="01_hold_hammer.gif"
+              data-caption="(a) Hold-Hammer: Grasp and Transfer"
+              title="Click to inspect full-resolution animation"
+            >
+              <img src="01_hold_hammer.gif" alt="Hold-Hammer: Grasp and Transfer">
+            </div>
+            <h3 class="gif-title">(a) Hold-Hammer: Grasp and Transfer</h3>
+          </article>
+
+          <!-- Row 1, Right: 02 Press-Drill -->
+          <article class="gif-item">
+            <div
+              class="gif-media-wrap js-lightbox-trigger"
+              data-src="02_press_drill.gif"
+              data-caption="(b) Press-Drill: Grasp and Trigger Press"
+              title="Click to inspect full-resolution animation"
+            >
+              <img src="02_press_drill.gif" alt="Press-Drill: Grasp and Trigger Press">
+            </div>
+            <h3 class="gif-title">(b) Press-Drill: Grasp and Trigger Press</h3>
+          </article>
+
+          <!-- Row 2, Left: 03 Click-Kettle -->
+          <article class="gif-item">
+            <div
+              class="gif-media-wrap js-lightbox-trigger"
+              data-src="03_click_kettle.gif"
+              data-caption="(c) Click-Kettle: Handle Grasp and Button Click"
+              title="Click to inspect full-resolution animation"
+            >
+              <img src="03_click_kettle.gif" alt="Click-Kettle: Handle Grasp and Button Click">
+            </div>
+            <h3 class="gif-title">(c) Click-Kettle: Handle Grasp and Button Click</h3>
+          </article>
+
+          <!-- Row 2, Right: 04 Clamp-Knife -->
+          <article class="gif-item">
+            <div
+              class="gif-media-wrap js-lightbox-trigger"
+              data-src="04_clamp_knife.gif"
+              data-caption="(d) Clamp-Knife: Utility Knife Pinch and Lift"
+              title="Click to inspect full-resolution animation"
+            >
+              <img src="04_clamp_knife.gif" alt="Clamp-Knife: Utility Knife Pinch and Lift">
+            </div>
+            <h3 class="gif-title">(d) Clamp-Knife: Utility Knife Pinch and Lift</h3>
+          </article>
+
+          <!-- Row 3, Left: 05 Grip-Scissors -->
+          <article class="gif-item">
+            <div
+              class="gif-media-wrap js-lightbox-trigger"
+              data-src="05_grip_scissors.gif"
+              data-caption="(e) Grip-Scissors: Scissor Ring Grasp and Lift"
+              title="Click to inspect full-resolution animation"
+            >
+              <img src="05_grip_scissors.gif" alt="Grip-Scissors: Scissor Ring Grasp and Lift">
+            </div>
+            <h3 class="gif-title">(e) Grip-Scissors: Scissor Ring Grasp and Lift</h3>
+          </article>
+
+          <!-- Row 3, Right: 06 Open-Valve -->
+          <article class="gif-item">
+            <div
+              class="gif-media-wrap js-lightbox-trigger"
+              data-src="06_open_valve.gif"
+              data-caption="(f) Open-Valve: Handwheel Grasp and Opening"
+              title="Click to inspect full-resolution animation"
+            >
+              <img src="06_open_valve.gif" alt="Open-Valve: Handwheel Grasp and Opening">
+            </div>
+            <h3 class="gif-title">(f) Open-Valve: Handwheel Grasp and Opening</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. BIBTEX (Kept empty / placeholder for future update)
+         ==================================================================== -->
+    <section class="bibtex-section" id="BibTeX">
+      <div class="container is-max-desktop">
+        <h2 class="bibtex-title">BibTeX</h2>
+        <pre class="bibtex-box"><code><!-- Fill in your BibTeX entry after publication --></code></pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       5. FOOTER (AffordDex minimalist attribution footer)
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        This page follows the layout of the
+        <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener noreferrer">Academic Project Page Template</a>,
+        adopted from the
+        <a href="https://nerfies.github.io" target="_blank" rel="noopener noreferrer">Nerfies</a> project page.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Full-Resolution Inspection -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox-dialog">
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close full-resolution preview">&times;</button>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var notice = document.getElementById('status-notice');
+      var noticeTimer = null;
+      document.querySelectorAll('[data-coming-soon]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          notice.textContent = btn.getAttribute('data-coming-soon');
+          notice.classList.add('is-visible');
+          clearTimeout(noticeTimer);
+          noticeTimer = setTimeout(function () {
+            notice.classList.remove('is-visible');
+          }, 3500);
+        });
+      });
+
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = document.getElementById('lightbox-img');
+      var lightboxCap = document.getElementById('lightbox-caption');
+      var closeBtn = document.getElementById('lightbox-close');
+
+      function openLightbox(src, caption) {
+        lightboxImg.src = src;
+        lightboxImg.alt = caption || '';
+        lightboxCap.textContent = caption || '';
+        lightbox.classList.add('is-open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('is-open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        lightboxImg.src = '';
+      }
+
+      document.querySelectorAll('.js-lightbox-trigger').forEach(function (el) {
+        el.addEventListener('click', function () {
+          openLightbox(el.getAttribute('data-src'), el.getAttribute('data-caption'));
+        });
+      });
+
+      closeBtn.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+          closeLightbox();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
