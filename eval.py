@@ -8,24 +8,23 @@ from torch.utils.data import DataLoader
 from sklearn.metrics import precision_score
 from tqdm import tqdm
 
-from data.datatest_func import TestData
-from models.GAAF_Dex import Net
+from data.datatest import TestData
+from models.dtgl import DTGLNet, load_dtgl_checkpoint
 from utils.evaluation import cal_kl, cal_sim, cal_nss
 from utils.util import set_seed, process_gt, normalize_map
 
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="Evaluate DTGL functional contact localization (mKLD, mSIM, mNSS) and gesture prediction on FAH."
+        description="Evaluate DTGL functional contact localization (mKLD, mSIM, mNSS) and gesture accuracy on FAH."
     )
     parser.add_argument("--data_root", type=str, default="./dataset/FAH_git",
                         help="Path to the FAH dataset root directory.")
     parser.add_argument("--checkpoint", type=str,
-                        default="./checkpoints/best_aff_model_5_1.367_0.342_1.413.pth",
-                        help="Path to pretrained DTGL checkpoint (.pth).")
+                        default="./checkpoints/dtgl_best_1.367_0.342_1.413.pth.zip",
+                        help="Path to pretrained DTGL checkpoint (.pth or .pth.zip).")
     parser.add_argument("--divide", type=str, default="Seen", choices=["Seen", "Unseen"])
     parser.add_argument("--crop_size", type=int, default=448)
-    parser.add_argument("--resize_size", type=int, default=512)
     parser.add_argument("--test_batch_size", type=int, default=1)
     parser.add_argument("--test_num_workers", type=int, default=2)
     parser.add_argument("--gpu", type=str, default="0")
@@ -47,7 +46,6 @@ def main():
 
     gt_path = args.divide + "_gt.t7"
     if not os.path.exists(gt_path):
-        print(f"Generating cached ground-truth file: {gt_path}")
         process_gt(args)
     gt_masks = torch.load(gt_path, weights_only=False, map_location="cpu")
 
@@ -65,11 +63,8 @@ def main():
         pin_memory=True,
     )
 
-    model = Net(aff_classes=args.num_classes).cuda()
-    state_dict = torch.load(args.checkpoint, map_location="cpu", weights_only=False)
-    if isinstance(state_dict, dict) and "state_dict" in state_dict:
-        state_dict = state_dict["state_dict"]
-    model.load_state_dict(state_dict, strict=True)
+    model = DTGLNet(aff_classes=args.num_classes).cuda()
+    load_dtgl_checkpoint(model, args.checkpoint)
     model.eval()
 
     kls, sims, nsss = [], [], []
@@ -84,8 +79,7 @@ def main():
             names = re.split(r"[/.]", norm_path)
             key = f"{names[-4]}_{names[-3]}_{names[-2]}_heatmap.{names[-1]}"
 
-            gt_mask = gt_masks[key] / 255.0
-            gt_mask = cv2.resize(gt_mask, (args.crop_size, args.crop_size))
+            gt_mask = cv2.resize(gt_masks[key] / 255.0, (args.crop_size, args.crop_size))
             pred_cam = normalize_map(np.array(func_ego_cam.squeeze().data.cpu()), args.crop_size)
 
             kls.append(cal_kl(pred_cam, gt_mask))
@@ -101,15 +95,14 @@ def main():
     overall_acc = float(np.mean(np.array(all_preds) == np.array(all_labels)))
     macro_prec = float(precision_score(all_labels, all_preds, average="macro", zero_division=0))
 
-    print("\n================ DTGL Evaluation Results ================")
+    print("\n============= DTGL Evaluation Summary =============")
     print(f"Checkpoint           : {args.checkpoint}")
-    print(f"Test samples         : {len(kls)}")
     print(f"mKLD (↓)             : {mkld:.3f}")
     print(f"mSIM (↑)             : {msim:.3f}")
     print(f"mNSS (↑)             : {mnss:.3f}")
-    print(f"Gesture Accuracy (AA): {overall_acc * 100:.2f}% ({int(np.sum(np.array(all_preds) == np.array(all_labels)))}/{len(all_labels)})")
+    print(f"Gesture Accuracy (AA): {overall_acc * 100:.2f}%")
     print(f"Gesture Macro Prec.  : {macro_prec:.3f}")
-    print("=========================================================")
+    print("===================================================")
 
 
 if __name__ == "__main__":

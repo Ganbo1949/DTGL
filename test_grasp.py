@@ -7,7 +7,7 @@ from collections import defaultdict
 import torch
 import numpy as np
 
-from models.GAAF_Dex import Net as model
+from models.dtgl import DTGLNet, load_dtgl_checkpoint
 from utils.util import set_seed
 
 
@@ -94,8 +94,8 @@ def parse_args():
         description='Grasp-gesture evaluation for the Seen FAH split. Only prints accuracy and count tables.'
     )
     parser.add_argument('--data_root', type=str, default='./dataset/FAH_git')
-    parser.add_argument('--model_file', type=str, default='./checkpoints/best_aff_model_5_1.367_0.342_1.413.pth')
-    parser.add_argument('--gesture_label_json', type=str, default='./yinshi_labels.json',
+    parser.add_argument('--model_file', type=str, default='./checkpoints/dtgl_best_1.367_0.342_1.413.pth.zip')
+    parser.add_argument('--gesture_label_json', type=str, default='./gesture_labels.json',
                         help='Seen task-tool -> 14D one-hot coarse gesture labels.')
     parser.add_argument('--divide', type=str, default='Seen', choices=['Seen'])
     parser.add_argument('--crop_size', type=int, default=448)
@@ -241,21 +241,8 @@ def load_gesture_labels(json_path, data_root=None):
 
 
 def load_checkpoint(net, model_file, device, strict=True):
-    ckpt = torch.load(model_file, map_location=device)
-
-    if isinstance(ckpt, dict):
-        for key in ['state_dict', 'model_state_dict', 'model', 'net']:
-            if key in ckpt and isinstance(ckpt[key], dict):
-                ckpt = ckpt[key]
-                break
-
-    if not isinstance(ckpt, dict):
-        raise TypeError(f'Unsupported checkpoint object type: {type(ckpt)}')
-
-    if all(k.startswith('module.') for k in ckpt.keys()):
-        ckpt = {k[len('module.'):]: v for k, v in ckpt.items()}
-
-    net.load_state_dict(ckpt, strict=strict)
+    load_dtgl_checkpoint(net, model_file)
+    net.to(device)
 
 
 def build_pair_counts(records):
@@ -384,7 +371,7 @@ def main():
 
     gesture_label_map = load_gesture_labels(args.gesture_label_json, data_root=args.data_root)
 
-    from data.datatest_func import TestData
+    from data.datatest import TestData
 
     testset = TestData(
         image_root=args.test_root,
@@ -403,7 +390,7 @@ def main():
 
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
-    net = model(aff_classes=args.num_classes).to(device)
+    net = DTGLNet(aff_classes=args.num_classes).to(device)
     net.eval()
 
     if not os.path.exists(args.model_file):
