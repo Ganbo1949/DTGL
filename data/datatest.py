@@ -45,7 +45,7 @@ class TestData(data.Dataset):
 
         # 获取当前脚本文件 (datatest_func.py) 的目录
         current_script_dir = os.path.dirname(os.path.abspath(__file__))
-        json_file_path = os.path.join(os.path.dirname(current_script_dir), 'gesture_labels.json')
+        json_file_path = os.path.join(current_script_dir, 'gesture_labels.json')
 
         # 确保路径正确，可以打印出来检查
             

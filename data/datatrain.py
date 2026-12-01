@@ -49,7 +49,7 @@ class TrainData(data.Dataset):
             transforms.RandomHorizontalFlip(),
             ])
 
-        json_file_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gesture_labels.json')
+        json_file_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gesture_labels.json')
         with open(json_file_path, 'r', encoding='utf-8') as file:
             self.label_map = json.load(file)
 
