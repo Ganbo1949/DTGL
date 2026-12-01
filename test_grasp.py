@@ -95,7 +95,7 @@ def parse_args():
     )
     parser.add_argument('--data_root', type=str, default='./dataset/FAH_git')
     parser.add_argument('--model_file', type=str, default='./checkpoints/dtgl_best_1.367_0.342_1.413.pth.zip')
-    parser.add_argument('--gesture_label_json', type=str, default='./gesture_labels.json',
+    parser.add_argument('--gesture_label_json', type=str, default='./data/gesture_labels.json',
                         help='Seen task-tool -> 14D one-hot coarse gesture labels.')
     parser.add_argument('--divide', type=str, default='Seen', choices=['Seen'])
     parser.add_argument('--crop_size', type=int, default=448)

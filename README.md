@@ -19,7 +19,7 @@ Official code repository for **Dexterous Tool Grasping Learning through Function
 ## Overview
 
 <p align="center">
-  <img src="framework.png" alt="Overview of the DTGL Framework" width="100%">
+  <img src="docs/framework.png" alt="Overview of the DTGL Framework" width="100%">
 </p>
 
 **DTGL** learns tool functional contact knowledge from weakly supervised cross-view human-object interaction demonstrations and translates it into multi-finger dexterous manipulation constraints via three core modules:
@@ -44,25 +44,15 @@ Official code repository for **Dexterous Tool Grasping Learning through Function
 
 ```text
 Ganbo_DTGL/
-├── train.py                  # Weakly supervised DTGL training (CVDPA + FCRL)
+├── checkpoints/              # Pretrained weights download guide (Release v1.0)
+├── data/                     # FAH dataloaders & functional gesture labels
+├── docs/                     # Project page website (served via GitHub Pages)
+├── models/                   # DTGL architecture (dtgl.py, cvdpa.py, fcrl.py, dino/)
+├── utils/                    # Evaluation metrics & utilities
+├── train.py                  # Weakly supervised DTGL training
 ├── eval.py                   # Functional contact localization & gesture evaluation
 ├── test_grasp.py             # Per-task & per-tool functional gesture accuracy
-├── gesture_labels.json       # Functional gesture label mapping (FAH Seen)
-├── requirements.txt          # Python dependencies
-├── data/
-│   ├── datatrain.py          # Cross-view training dataset
-│   └── datatest.py           # Egocentric test dataset
-├── models/
-│   ├── dtgl.py               # DTGL network architecture & checkpoint loader
-│   ├── cvdpa.py              # Cross-View Dual-Prototype Alignment (CVDPA)
-│   ├── fcrl.py               # Contact-Knowledge-Guided Spatial Regularization (FCRL)
-│   ├── model_util.py         # Helper functions
-│   └── dino/                 # Frozen DINO ViT-S/16 visual backbone
-├── utils/
-│   ├── evaluation.py         # KLD, SIM, NSS metrics
-│   ├── util.py               # Seed, GT mask cache, optimizer & normalization
-│   └── viz.py                # Heatmap visualization helpers
-└── checkpoints/              # Pretrained weights directory
+└── requirements.txt          # Python dependencies
 ```
 
 ---
@@ -95,7 +85,7 @@ dataset/FAH_git/Seen/
 
 ### 3. Pretrained Model
 
-Download the released checkpoint into `checkpoints/` (lossless FP32 trained weights; loads directly as `.pth.zip` or unzipped `.pth`):
+Download the released checkpoint into `checkpoints/` (lossless FP32 trained DTGL weights; the frozen DINO ViT-S/16 backbone loads automatically and reproduces exact outputs of the full checkpoint):
 
 ```bash
 mkdir -p checkpoints
@@ -133,4 +123,4 @@ python test_grasp.py --data_root ./dataset/FAH_git --model_file ./checkpoints/dt
 
 ## Acknowledgements
 
-We thank the authors of [DINO](https://github.com/facebookresearch/dino) and the FAH benchmark for making their resources publicly available.
+This codebase builds upon [DINO](https://github.com/facebookresearch/dino), [LOCATE](https://github.com/Reagan1311/LOCATE), and [GAAF-Dex](https://github.com/yangfan293/GAAF-DEX). We thank the authors for sharing their code and the FAH dataset.
