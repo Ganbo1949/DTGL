@@ -2,7 +2,7 @@ import os
 import torch
 import numpy as np
 from PIL import Image, ImageDraw
-from utils.util import normalize_map, overlay_mask, overlay_mask_yf
+from utils.util import normalize_map, overlay_mask, overlay_mask_peak
 import matplotlib.pyplot as plt
 
 
@@ -319,7 +319,7 @@ def viz_pred_test(args, image, ego_pred, GT_mask, AG_mask, aff_list, aff_label, 
     aff_str = aff_list[aff_label.item()]
 
     func_ego_cam0 = Image.fromarray(func_ego_cam)
-    func_ego_cam, center_x, center_y = overlay_mask_yf(img, func_ego_cam0, alpha=0.5)
+    func_ego_cam, center_x, center_y = overlay_mask_peak(img, func_ego_cam0, alpha=0.5)
 
 
 
@@ -357,7 +357,7 @@ def viz_pred_train(args, image, ego_pred, aff_list, aff_label, img_name, func_eg
     aff_str = aff_list[aff_label.item()]
 
     func_ego_cam0 = Image.fromarray(func_ego_cam)
-    func_ego_cam, center_x, center_y = overlay_mask_yf(img, func_ego_cam0, alpha=0.5)
+    func_ego_cam, center_x, center_y = overlay_mask_peak(img, func_ego_cam0, alpha=0.5)
 
     fig, ax = plt.subplots(1, 3, figsize=(10, 6))
     for axi in ax.ravel():
@@ -419,7 +419,7 @@ def viz_pred_test_yf(args, image, ego_pred, aff_list, aff_label, img_name, epoch
     # gt_result = overlay_mask(img, gt, alpha=0.5)
     aff_str = aff_list[aff_label.item()]
     ego_pred0 = Image.fromarray(ego_pred)
-    ego_pred, center_x, center_y = overlay_mask_yf(img, ego_pred0, alpha=0.5)
+    ego_pred, center_x, center_y = overlay_mask_peak(img, ego_pred0, alpha=0.5)
 
     fig, ax = plt.subplots(1, 3, figsize=(10, 6))
     for axi in ax.ravel():
@@ -462,7 +462,7 @@ def viz_pred_test_locate(args, image, ego_pred, GT_mask, aff_list, aff_label, im
     aff_str = aff_list[aff_label.item()]
 
     ego_pred0 = Image.fromarray(ego_pred)
-    ego_pred, center_x, center_y = overlay_mask_yf(img, ego_pred0, alpha=0.5)
+    ego_pred, center_x, center_y = overlay_mask_peak(img, ego_pred0, alpha=0.5)
 
     fig, ax = plt.subplots(1, 3, figsize=(10, 6))
     for axi in ax.ravel():

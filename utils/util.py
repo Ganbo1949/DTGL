@@ -94,7 +94,7 @@ def overlay_mask(img: Image.Image, mask: Image.Image, colormap: str = "jet", alp
 
     return overlayed_img
 
-def overlay_mask_yf(img: Image.Image, mask: Image.Image, colormap: str = "jet", alpha: float = 0.7) -> Image.Image:
+def overlay_mask_peak(img: Image.Image, mask: Image.Image, colormap: str = "jet", alpha: float = 0.7) -> Image.Image:
     if not isinstance(img, Image.Image) or not isinstance(mask, Image.Image):
         raise TypeError("img and mask arguments need to be PIL.Image")
 
