@@ -19,12 +19,10 @@ class TrainData(data.Dataset):
         self.crop_size = crop_size
         # self.crop_size_func = (768, 512)
         if divide == "Seen":
-            # --------yf-------------
             self.aff_list = ['hold', 'press', 'click', 'clamp', 'grip', 'open']
             self.obj_list = ['screwdriver', 'plug', 'kettle', 'hammer', 'spraybottle', 'stapler', 'flashlight',
                              'bottle', 'cup', 'mouse', 'knife', 'pliers', 'spatula', 'scissors', 'doorhandle',
                              'lightswitch', 'drill', 'valve']
-            # --------yf-------------
         else:
 
             self.aff_list = ['hold', 'press', 'click', 'clamp', 'grip', 'open']
@@ -51,11 +49,9 @@ class TrainData(data.Dataset):
             transforms.RandomHorizontalFlip(),
             ])
 
-        # --------yf-------------
-        json_file_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'yinshi_labels.json')
+        json_file_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gesture_labels.json')
         with open(json_file_path, 'r', encoding='utf-8') as file:
             self.label_map = json.load(file)
-        # --------yf-------------
 
         # image list for egocentric images
         files = os.listdir(self.exocentric_root)
@@ -80,11 +76,9 @@ class TrainData(data.Dataset):
         exocentric_image = self.load_img(exocentric_image_path)
         aff_label = self.aff_list.index(aff_name)
 
-        # -----------yf-----------------
         category_name = f"{aff_name}_{object}"
         hand_label0 = self.label_map[category_name]
         hand_label = torch.tensor(hand_label0)
-        # -----------yf-----------------
 
         ego_path = os.path.join(self.egocentric_root, aff_name, object)
         obj_images = os.listdir(ego_path)
