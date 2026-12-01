@@ -1,9 +1,13 @@
 # Pretrained Checkpoints
 
-Download the released lossless DTGL checkpoint from [GitHub Releases (`v1.0`)](https://github.com/Ganbo1949/DTGL/releases/tag/v1.0) and place it in this directory:
+Download the full pretrained DTGL checkpoint from [Google Drive](https://drive.google.com/file/d/17PfNqhfxSKlUvlPC7AqAUnEHJIv7X6Pg/view?usp=sharing) and place it in this directory:
 
-| Checkpoint | Split | mKLD (↓) | mSIM (↑) | mNSS (↑) | Download |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| `dtgl_best_1.367_0.342_1.413.pth.zip` | FAH (Seen) | **1.367** | **0.342** | **1.413** | [Direct Download (v1.0)](https://github.com/Ganbo1949/DTGL/releases/download/v1.0/dtgl_best_1.367_0.342_1.413.pth.zip) |
+| Checkpoint | Split | mKLD (↓) | mSIM (↑) | mNSS (↑) | Size | MD5 | Download |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| `best_aff_model_5_1.367_0.342_1.413.pth` | FAH (Seen) | **1.367** | **0.342** | **1.413** | 133.8 MB | `5a1d50c3747558be0c5c1c105cd75350` | [Google Drive](https://drive.google.com/file/d/17PfNqhfxSKlUvlPC7AqAUnEHJIv7X6Pg/view?usp=sharing) |
 
-*This archive stores all trained DTGL parameters in lossless FP32 format; the frozen DINO ViT-S/16 backbone auto-loads on first run and reproduces bit-exact outputs (`max_abs_diff = 0.0`). Both `eval.py` and `test_grasp.py` load `.pth.zip` directly.*
+```bash
+mkdir -p checkpoints
+# Optional CLI download via gdown (pip install gdown)
+gdown 17PfNqhfxSKlUvlPC7AqAUnEHJIv7X6Pg -O checkpoints/best_aff_model_5_1.367_0.342_1.413.pth
+```
